@@ -12,11 +12,13 @@
             crossorigin="anonymous"
             referrerpolicy="no-referrer"
         />
-        <script src="
-        https://cdn.jsdelivr.net/npm/@shrutibalasa/tailwind-grid-auto-fit@1.1.0/index.min.js
-        "></script>
+       
         <script src="//unpkg.com/alpinejs" defer></script>
         <script src="https://cdn.tailwindcss.com"></script>
+         <script src="
+        https://cdn.jsdelivr.net/npm/@shrutibalasa/tailwind-grid-auto-fit@1.1.0/index.min.js
+        "></script>
+        
         <script>
             tailwind.config = {
                 theme: {
@@ -26,6 +28,9 @@
                         },
                     },
                 },
+                 plugins: {
+                 require: '@shrutibalasa/tailwind-grid-auto-fit',
+                    },
             };
         </script>
         <title>Donate || Hope Children's Foundation</title>

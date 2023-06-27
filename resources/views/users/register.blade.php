@@ -2,9 +2,9 @@
 <x-card class="p-10 max-w-lg mx-auto mt-24">
     <header class="text-center">
         <h2 class="text-2xl font-bold uppercase mb-1">
-            Register
+            Hope Children's Foundation
         </h2>
-        <p class="mb-4">Create an account to post gigs</p>
+        <p class="mb-4">Add New Admin</p>
     </header>
 
     <form method="POST" action="/users">
@@ -84,14 +84,14 @@
             </button>
         </div>
 
-        <div class="mt-8">
+        {{-- <div class="mt-8">
             <p>
                 Already have an account?
                 <a href="/login" class="text-laravel"
                     >Login</a
                 >
             </p>
-        </div>
+        </div> --}}
     </form>
 </div>
 </x-card>

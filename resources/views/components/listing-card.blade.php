@@ -1,6 +1,7 @@
 @props(['listing'])
 
 <x-card class="grid mb-0 grid-auto-fit  border-y-[2px] border-y-laravel shadow-laravel shadow-sm">
+    
     <div class="flex gap-10">
       <img class="h-[220px] w-[250px] overflow-hidden rounded-lg object-top object-cover"
             src="{{$listing->childImage ? asset ('storage/' . $listing->childImage) : asset('images/no-image.png')}}"

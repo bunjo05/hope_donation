@@ -1,8 +1,8 @@
 <x-layout>
     <x-card class="p-10 max-w-lg mx-auto mt-24">
       <header class="text-center">
-        <h2 class="text-2xl font-bold uppercase mb-1">Login</h2>
-        <p class="mb-4">Log into your account to post gigs</p>
+        <h2 class="text-2xl font-bold uppercase mb-1">Hope Children's Foundation</h2>
+        <p class="mb-4">Admin Login</p>
       </header>
   
       <form method="POST" action="/users/authenticate">
@@ -35,12 +35,12 @@
           </button>
         </div>
   
-        <div class="mt-8">
+        {{-- <div class="mt-8">
           <p>
             Don't have an account?
             <a href="/register" class="text-laravel">Register</a>
           </p>
-        </div>
+        </div> --}}
       </form>
     </x-card>
   </x-layout>

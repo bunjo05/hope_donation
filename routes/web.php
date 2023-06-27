@@ -50,7 +50,7 @@ Route::get('/listings/manage', [ListingController::class, 'manage'])->middleware
 Route::get('/listings/{listing}', [ListingController::class, 'show']);
 
 // Show Register / Create Form
-Route::get('/register', [UserController::class, 'create']);
+Route::get('/register', [UserController::class, 'create'])->middleware('auth');
 
 // Create New User
 Route::post('/users', [UserController::class, 'store']);
@@ -63,3 +63,13 @@ Route::get('/login', [UserController::class, 'login'])->name('login')->middlewar
 
 // Log In User
 Route::post('/users/authenticate', [UserController::class, 'authenticate']);
+
+// Admin Dashboard
+Route::get('/dashboard', [ListingController::class, 'dashboard'])->middleware('auth');
+
+// Children Page
+Route::get('/children', [ListingController::class, 'adminIndex'])->middleware('auth');
+
+// Users Pages
+Route::get('/users', [UserController::class, 'adminUsersIndex'])->middleware('auth');
+

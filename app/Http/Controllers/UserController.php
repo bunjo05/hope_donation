@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+// use App\Models\Listing;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -12,6 +13,14 @@ class UserController extends Controller
     public function create() {
         return view('users.register');
     }
+
+    // View Users
+    public function adminUsersIndex() {
+        return view('listings.adminUsersIndex', [
+            'users' => User::latest()->filter(request(['search']))->paginate(6)
+        ]);
+    }
+
 
     // Create New User
     public function store(Request $request) {
@@ -30,7 +39,7 @@ class UserController extends Controller
         // Login
         auth() -> login($user);
 
-        return redirect('/')->with('message', 'User created and logged in');
+        return redirect('/dashboard')->with('message', 'User created and logged in');
 
     }
 
@@ -49,6 +58,9 @@ class UserController extends Controller
         return view('users.login');
     }
 
+    // Show Users
+    
+
     // Authenticate User
     public function authenticate(Request $request) {
         $formFields = $request->validate([
@@ -58,7 +70,7 @@ class UserController extends Controller
         if(auth()->attempt($formFields)) {
             $request->session()->regenerate();
 
-            return redirect('/')->with('message', 'You are now logged in!');
+            return redirect('/dashboard')->with('message', 'You are now logged in!');
         }
 
         return back()->withErrors(['email' => 'Invalid Credentials'])->onlyInput('email');

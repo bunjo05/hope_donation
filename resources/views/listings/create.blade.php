@@ -1,12 +1,7 @@
-<x-layout>
-
-<x-card class="p-10 max-w-lg mx-auto mt-24"
->
-<header class="text-center">
-    <h2 class="text-2xl font-bold uppercase mb-1">
-        Add a Child
-    </h2>
-</header>
+<x-adminLayout>
+    
+    <x-card class="p-10 max-w-lg mx-auto mt-24"
+    >
 
 <form method="POST" action="/listings" enctype="multipart/form-data">
     @csrf
@@ -329,6 +324,7 @@
         <a href="/" class="text-black ml-4"> Back </a>
     </div>
 </form>
+
 </x-card>
 
-</x-layout>
+</x-adminLayout>

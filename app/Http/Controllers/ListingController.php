@@ -27,6 +27,21 @@ class ListingController extends Controller
         return view('listings.create');
     } 
 
+    // View Children
+    public function adminIndex() {
+    return view('listings.adminIndex', [
+        'listings' => Listing::latest()->filter(request(['childStatus', 'search']))->paginate(6)
+        ]);
+    }
+  
+
+    //    Dashboard Link
+   public function dashboard(Listing $listing) {
+    return view ('admin.dashboard', [
+        'listing' => $listing
+    ]);
+   }
+
     // Store Listing Data
     public function store(Request $request) {
         $formFields = $request->validate([
